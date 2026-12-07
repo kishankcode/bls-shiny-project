@@ -1,0 +1,33 @@
+# Video Script: Where Work Pays
+
+Use this as a guide for a video of up to 10 minutes. Replace bracketed notes with your own details. This covers the project work and app; deployment is not included.
+
+## 1. Project question and data
+
+“Hi, this project looks at how pay changes across industries and places, how wages compare with prices over time, and whether metro areas with more tech jobs also have higher tech pay. I used four Bureau of Labor Statistics datasets: county industry data, national and metro occupation data, and monthly economic data. The data download script saves the files in the `data` folder, so the Shiny app can work from those saved files.”
+
+## 2. Data checks and preparation
+
+“Before making charts, I checked missing values and the data notes. Some monthly values are missing in October 2025, so I kept those gaps rather than filling them in. I filtered the county file to counties in the 50 states and D.C., removed rows that are not counties, and kept detailed occupations to avoid counting the same jobs at several levels. I also left out metro occupation rows with fewer than 500 workers for the tech comparisons. Then I made measures for workers per business, inflation-adjusted pay, the quits-to-layoffs ratio, and the pay difference between metros and the national average.”
+
+## 3. County pay: typical county and typical worker
+
+“This first chart compares weekly pay across tech, retail, and healthcare. Each box shows the middle half of county pay, with the line marking the median. The orange diamond is the employment-weighted average, so counties with more workers count more. The table also compares those county results with the BLS national figures. This helps show why the typical county and typical worker can have different pay figures.”
+
+## 4. Explore the charts
+
+“The next charts show workplace size across industries and which metro areas have the highest tech job concentration. The bubble chart compares tech job concentration with median tech pay; bubble size represents the number of tech workers. The trend line shows an association, but it does not prove that concentration causes higher pay.
+
+“The time-series chart indexes pay and prices to 100 at the selected start year, so we can compare how much each has changed. The heatmap shows the monthly ratio of quits to layoffs. A value above one means quits outnumbered layoffs. The filters let me change the industry, occupation, worker-count threshold, and years shown.”
+
+## 5. Hypothesis test
+
+“On the test and model tab, I use a Pearson correlation test to check whether metro tech job concentration is related to median tech pay. The null hypothesis says there is no relationship; the alternative says there is a relationship. The table shows the correlation, test statistic, p-value, and decision using a 5 percent cutoff. A small p-value is evidence of a relationship in this sample, but it does not show cause and effect.”
+
+## 6. Regression model and predictor
+
+“The regression estimates county weekly pay from industry, number of business locations, and average workers per location. The app shows the model equation, R-squared, sample size, and each coefficient. The trend and residual plots help show how the model fits and where its errors are. The controls let me choose an industry and business-size values. The app then gives a predicted weekly pay and a 95 percent confidence interval, and compares the prediction with that industry’s county average. This is an estimate based on the data and model, not a guaranteed paycheck.”
+
+## 7. Wrap-up
+
+“The main takeaway is [state your result from the charts and test]. The app brings together county, metro, occupation, and monthly data so the patterns can be explored with filters. Thank you for watching.”
